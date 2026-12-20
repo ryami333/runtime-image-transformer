@@ -33,7 +33,7 @@
     "@types/node": "26.1.0",
     "eslint": "^10.15.0",
     "prettier": "^3.9.4",
-    "release-it": "^20.2.1",
+    "release-it": "^21.3.0",
     "sharp": "^0.35.5",
     "typescript": "^6.0.3",
     "typescript-eslint": "^8.73.0",
