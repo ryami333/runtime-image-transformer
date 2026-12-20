@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-`runtime-image-transformer` (npm name and local dir; the GitHub repo is still `next-image-transformer`) is an ESM-only library that provides self-hosted, Sharp-powered runtime image transforms for any server framework whose routes speak the Web `Request`/`Response` API (Next.js, TanStack Start, Hono, etc.). It is published to npm as a library — there is no application to run here.
+`runtime-image-transformer` (npm name, GitHub repo and local dir) is an ESM-only library that provides self-hosted, Sharp-powered runtime image transforms for any server framework whose routes speak the Web `Request`/`Response` API (Next.js, TanStack Start, Hono, etc.). It is published to npm as a library — there is no application to run here.
 
 ## Commands
 

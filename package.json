@@ -16,7 +16,7 @@
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ryami333/next-image-transformer.git"
+    "url": "git+https://github.com/ryami333/runtime-image-transformer.git"
   },
   "engines": {
     "node": "^22 || ^24 || ^26"
