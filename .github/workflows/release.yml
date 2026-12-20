@@ -27,7 +27,9 @@ jobs:
       # Push the release commit and tag, and create the GitHub Release.
       contents: write
       # npm trusted publishing: npm exchanges this job's OIDC token for a short-lived publish
-      # credential, so there is no NPM_TOKEN secret (and no one-time password) anywhere.
+      # credential, so there is no NPM_TOKEN secret anywhere. The publisher is stage-only: this
+      # job submits the version with `npm stage publish`, and it goes live only after a
+      # maintainer approves it on npmjs.com (see `.release-it.js`).
       id-token: write
     steps:
       - name: Checking out git
@@ -38,7 +40,8 @@ jobs:
       - name: Setup node
         uses: actions/setup-node@v7
         with:
-          # Trusted publishing needs npm >= 11.5.1; Node 24 bundles npm 11.
+          # Trusted publishing needs npm >= 11.5.1 and staged publishing npm >= 11.15.0; current
+          # Node 24 releases bundle a newer npm 11.
           node-version: 24
           cache: "yarn"
           registry-url: "https://registry.npmjs.org"
