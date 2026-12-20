@@ -1,3 +1,5 @@
+import process from "node:process";
+
 export default {
   git: {
     commitMessage: "release: v${version}",
@@ -13,6 +15,10 @@ export default {
   },
   npm: {
     publish: true,
+    // In the Release workflow, npm authenticates through trusted publishing (OIDC) only at
+    // publish time, so release-it's up-front `npm whoami`/collaborator checks would fail there.
+    // Local releases keep the checks.
+    skipChecks: process.env.GITHUB_ACTIONS === "true",
   },
   hooks: {
     "before:init": [

@@ -1,0 +1,55 @@
+name: Release
+
+# Run manually: Actions → Release → "Run workflow", or
+# `gh workflow run release.yml -f increment=patch`.
+on:
+  workflow_dispatch:
+    inputs:
+      increment:
+        description: "Version increment"
+        required: true
+        type: choice
+        default: patch
+        options:
+          - patch
+          - minor
+          - major
+
+# Never let two releases race each other for the same version/tag.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      # Push the release commit and tag, and create the GitHub Release.
+      contents: write
+      # npm trusted publishing: npm exchanges this job's OIDC token for a short-lived publish
+      # credential, so there is no NPM_TOKEN secret (and no one-time password) anywhere.
+      id-token: write
+    steps:
+      - name: Checking out git
+        uses: actions/checkout@v7
+        with:
+          # release-it builds the changelog from the commits since the last tag.
+          fetch-depth: 0
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          # Trusted publishing needs npm >= 11.5.1; Node 24 bundles npm 11.
+          node-version: 24
+          cache: "yarn"
+          registry-url: "https://registry.npmjs.org"
+      - name: Install Dependencies
+        run: yarn install --frozen-lockfile
+      - name: Configure git user
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Release
+        run: yarn release-it "$INCREMENT" --ci
+        env:
+          INCREMENT: ${{ inputs.increment }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
